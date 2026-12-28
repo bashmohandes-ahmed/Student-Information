@@ -1,0 +1,9 @@
+# Build output
+student-information
+*.o
+*.exe
+out.txt
+
+# Editor / OS files
+.DS_Store
+*.swp
