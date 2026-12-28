@@ -24,6 +24,16 @@ Student ID: 12345
 Major     : Computer Engineering
 ```
 
+
+## Testing
+
+```bash
+sh tests/run_tests.sh
+```
+
+The script compiles with `-Wall -Wextra -Werror`, checks the example above,
+and verifies that invalid input is rejected instead of being processed.
+
 ## Author
 
 Ahmed Farag — https://github.com/bashmohandes-ahmed
