@@ -1,45 +1,55 @@
 #include <stdio.h>
+#include <string.h>
 
-int main()
- {
+static void strip_newline(char *text) {
+    text[strcspn(text, "\r\n")] = '\0';
+}
+
+int main(void) {
     char name[50];
-
+    char major[50];
     int age;
-
     int studentID;
 
-    char major[50];
-
     printf("Enter Student Name: ");
-
-
-    fgets(name, sizeof(name), stdin);
+    if (fgets(name, sizeof(name), stdin) == NULL) {
+        fprintf(stderr, "Error: could not read the student name.\n");
+        return 1;
+    }
+    strip_newline(name);
+    if (name[0] == '\0') {
+        fprintf(stderr, "Error: student name must not be empty.\n");
+        return 1;
+    }
 
     printf("Enter Age: ");
-
-    scanf("%d", &age);
+    if (scanf("%d", &age) != 1 || age < 1 || age > 120) {
+        fprintf(stderr, "Error: age must be a whole number between 1 and 120.\n");
+        return 1;
+    }
 
     printf("Enter Student ID: ");
-
-    scanf("%d", &studentID);
-
-
-    getchar();
+    if (scanf("%d", &studentID) != 1 || studentID <= 0) {
+        fprintf(stderr, "Error: student ID must be a positive whole number.\n");
+        return 1;
+    }
+    getchar(); /* consume the newline left by scanf */
 
     printf("Enter Major: ");
-
-    fgets(major, sizeof(major), stdin);
-
+    if (fgets(major, sizeof(major), stdin) == NULL) {
+        fprintf(stderr, "Error: could not read the major.\n");
+        return 1;
+    }
+    strip_newline(major);
+    if (major[0] == '\0') {
+        fprintf(stderr, "Error: major must not be empty.\n");
+        return 1;
+    }
 
     printf("\n--- Student Information ---\n");
-
-    printf("Name      : %s", name);
-
+    printf("Name      : %s\n", name);
     printf("Age       : %d\n", age);
-
     printf("Student ID: %d\n", studentID);
-
-    printf("Major     : %s", major);
-
+    printf("Major     : %s\n", major);
     return 0;
 }
